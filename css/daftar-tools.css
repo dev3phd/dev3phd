@@ -1,0 +1,553 @@
+/* ------------------------------------------- */
+/* PENGATURAN DAN VARIABEL KHUSUS */
+/* ------------------------------------------- */
+:root {
+    /* MENGGUNAKAN VARIABEL GLOBAL DARI style.css */
+    /* Aksen */
+    --primary-color: var(--accent-green); /* Hijau */
+    --primary-hover: var(--accent-green-hover);
+    --success-color: var(--accent-green);
+    --error-color: var(--accent-red); /* Merah */
+    
+    /* SHADOW DARI STYLE GLOBAL */
+    --box-shadow-main: 6px 6px 0px 0px var(--border-color); /* Untuk content-box */
+    --box-shadow-small: 4px 4px 0px 0px var(--border-color); /* Untuk tombol kecil (Card) */
+    --box-shadow-hover: 2px 2px 0px 0px var(--border-color); 
+    
+    --font-label: var(--accent-brown); /* Cokelat untuk Label */
+    --inactive-color: var(--text-secondary); /* Abu-abu untuk status non-aktif */
+    --modal-bg-color: rgba(0, 0, 0, 0.7); /* Latar belakang modal gelap */
+}
+
+/* ------------------------------------------- */
+/* HEADER DAN PAGE LAYOUT */
+/* ------------------------------------------- */
+.page-header {
+    margin-bottom: 2rem;
+    padding: 1rem 0;
+    border-bottom: 2px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.page-header h1 {
+    font-size: 3rem; 
+    color: var(--text-color); 
+    margin-bottom: 0;
+}
+
+.page-header p {
+    font-size: 1.5rem; 
+    color: var(--text-secondary);
+    margin: 0;
+}
+
+/* ------------------------------------------- */
+/* CONTENT BOX (RETRO BOX) */
+/* ------------------------------------------- */
+.content-box {
+    background: var(--content-bg);
+    border-radius: 0; 
+    box-shadow: var(--box-shadow-main);
+    border: 2px solid var(--border-color);
+    margin-bottom: 2rem;
+    overflow: hidden; 
+    transition: box-shadow 0.1s ease, transform 0.1s ease;
+}
+
+.content-box:hover {
+    box-shadow: var(--box-shadow-hover);
+    transform: translate(2px, 2px);
+}
+
+.content-box-header {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 1rem 1.5rem;
+    font-size: 1.8rem; 
+    font-weight: 700;
+    border-bottom: 2px solid var(--border-color);
+}
+
+/* ------------------------------------------- */
+/* FORM STYLES (Dipertahankan untuk form Tambah/Edit) */
+/* ------------------------------------------- */
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+    font-size: 1.3rem; 
+    color: var(--font-label);
+}
+
+.form-group input[type="text"],
+.form-group input[type="number"],
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 0.75rem;
+    border: 2px solid var(--border-color);
+    border-radius: 0; 
+    box-sizing: border-box;
+    background: var(--content-bg);
+    color: var(--text-color);
+    font-size: 1.2rem;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    border-color: var(--primary-color);
+    outline: 2px solid var(--primary-color);
+    box-shadow: none; 
+}
+
+/* ------------------------------------------- */
+/* TOMBOL UTAMA & STANDAR */
+/* ------------------------------------------- */
+
+.btn-submit, .btn-add-new {
+    background-color: var(--success-color); 
+    color: white;
+    border: 2px solid var(--border-color);
+    padding: 0.85rem 1.5rem;
+    border-radius: 0; 
+    cursor: pointer;
+    font-size: 1.5rem;
+    font-weight: 600;
+    transition: all 0.1s ease;
+    box-shadow: var(--box-shadow-small); 
+    margin-right: 1rem;
+    display: inline-block; 
+    text-decoration: none; 
+}
+
+.btn-submit:hover, .btn-add-new:hover {
+    background-color: var(--primary-hover);
+    box-shadow: var(--box-shadow-hover);
+    transform: translate(2px, 2px); 
+}
+
+.btn-submit:active, .btn-add-new:active {
+    box-shadow: 0 0 0 0 var(--border-color);
+    transform: translate(4px, 4px); 
+}
+
+.btn-cancel {
+    display: inline-block;
+    padding: 0.85rem 1.5rem;
+    border-radius: 0;
+    color: var(--border-color);
+    text-decoration: none;
+    background-color: #E0E0E0;
+    border: 2px solid var(--border-color);
+    font-weight: 600;
+    font-size: 1.5rem;
+    box-shadow: var(--box-shadow-small);
+    transition: all 0.1s ease;
+}
+
+.btn-cancel:hover {
+    background-color: #d0d0d0;
+    box-shadow: var(--box-shadow-hover);
+    transform: translate(2px, 2px);
+}
+
+.btn-cancel:active {
+    box-shadow: 0 0 0 0 var(--border-color);
+    transform: translate(4px, 4px);
+}
+
+/* ------------------------------------------- */
+/* PESAN STATUS DAN STATUS BADGE */
+/* ------------------------------------------- */
+.mb-4 {
+    margin-bottom: 1.5rem !important;
+}
+
+.form-message {
+    padding: 1rem;
+    border-radius: 0;
+    margin-bottom: 1.5rem;
+    font-weight: 500;
+    border: 2px solid;
+    text-align: center;
+    font-size: 1.2rem;
+}
+
+.form-message.success {
+    background-color: #E6F5E0;
+    color: var(--primary-hover);
+    border-color: var(--primary-hover);
+}
+
+.form-message.error {
+    background-color: #FEEFEA;
+    color: var(--error-color);
+    border-color: var(--error-color);
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 0.3rem 0.6rem;
+    border-radius: 0;
+    font-weight: 600;
+    font-size: 0.9rem;
+    border: 1px solid;
+    text-transform: uppercase;
+    margin-right: 0.5rem; 
+}
+
+.status-active {
+    background-color: #E6F5E0;
+    color: var(--primary-hover);
+    border-color: var(--primary-hover);
+}
+
+.status-inactive {
+    background-color: #e0e0e0;
+    color: var(--inactive-color);
+    border-color: var(--inactive-color);
+}
+
+/* ------------------------------------------- */
+/* GRID LAYOUT (Tool Cards) */
+/* ------------------------------------------- */
+
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); 
+    gap: 1.5rem;
+}
+
+.tool-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 1.25rem; 
+    background: var(--content-bg);
+    border: 2px solid var(--border-color);
+    box-shadow: var(--box-shadow-small); 
+    transition: all 0.1s ease;
+    min-height: 220px; 
+    height: 100%; 
+}
+
+.tool-card:hover {
+    box-shadow: var(--box-shadow-hover);
+    transform: translate(2px, 2px);
+}
+
+.tool-info-top {
+    flex-grow: 1; 
+}
+
+.tool-info-top h3 {
+    font-size: 1.7rem; 
+    margin-bottom: 0.5rem;
+    color: var(--text-color);
+}
+
+.tool-info-top p {
+    font-size: 1.2rem; 
+    color: var(--accent-brown); 
+    margin-bottom: 1rem;
+}
+
+.tool-details {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    margin-top: 0.5rem;
+    padding-top: 0.5rem;
+    border-top: 1px dashed var(--text-secondary);
+}
+.tool-details small {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+}
+.tool-details code {
+    background: transparent;
+    border: none;
+    padding: 0;
+    font-size: 0.95rem;
+}
+
+.tool-card.empty-card {
+    border-style: dashed;
+    border-color: var(--text-secondary);
+    background: #FAFAFA;
+    color: var(--text-secondary);
+    text-align: center;
+    justify-content: center;
+    align-items: center;
+    min-height: 200px;
+    box-shadow: none;
+    grid-column: 1 / -1; 
+}
+.tool-card.empty-card h3 {
+    color: var(--text-secondary);
+}
+
+
+/* ------------------------------------------- */
+/* TOOL ACTIONS (Admin Buttons) */
+/* ------------------------------------------- */
+
+.tool-actions {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 2px solid var(--border-color);
+}
+
+.tool-actions a {
+    flex-grow: 1; 
+    text-align: center;
+    font-size: 1rem;
+    text-decoration: none;
+    padding: 0.6rem 0.8rem;
+    border: 2px solid;
+    border-radius: 0;
+    display: inline-block;
+    transition: all 0.1s ease;
+    box-shadow: 2px 2px 0px 0px var(--border-color); 
+}
+
+.tool-actions .edit {
+    color: var(--text-color);
+    background-color: #ffc107; 
+    border-color: #DAA520;
+}
+
+.tool-actions .edit:hover {
+    background-color: #e0a800;
+    box-shadow: 1px 1px 0px 0px var(--border-color);
+    transform: translate(1px, 1px);
+}
+
+.tool-actions .delete {
+    color: var(--error-color); 
+    background-color: transparent;
+    border-color: var(--error-color); 
+}
+
+.tool-actions .delete:hover {
+    background-color: var(--error-color);
+    color: white;
+    box-shadow: 1px 1px 0px 0px var(--border-color);
+    transform: translate(1px, 1px);
+}
+
+
+/* ------------------------------------------- */
+/* PAGINATION STYLES */
+/* ------------------------------------------- */
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem; 
+    margin-top: 2.5rem; 
+}
+
+.pagination a {
+    padding: 0.6rem 1rem; 
+    background: var(--accent-blue);
+    color: var(--text-color); 
+    font-size: 1.2rem; 
+    text-decoration: none;
+    border: 2px solid var(--border-color);
+    box-shadow: 4px 4px 0px 0px var(--border-color); 
+    transition: all 0.1s ease;
+    display: inline-block;
+}
+
+.pagination a:hover {
+    background-color: #5BA8D5;
+    box-shadow: 2px 2px 0px 0px var(--border-color);
+    transform: translate(2px, 2px);
+}
+
+.pagination .disabled {
+    background: #E0E0E0;
+    color: #999;
+    box-shadow: none;
+    transform: none;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+.pagination span {
+    font-weight: 500;
+    color: var(--text-secondary);
+    font-size: 1.3rem; 
+}
+
+
+/* ------------------------------------------- */
+/* MODAL OVERLAY & BOX (LOKAL) - BARU */
+/* ------------------------------------------- */
+.custom-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--modal-bg-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    opacity: 1; /* Pastikan modal terlihat */
+    transition: opacity 0.2s ease;
+}
+
+.custom-modal-box {
+    background: var(--content-bg);
+    border: 3px solid var(--border-color);
+    box-shadow: 8px 8px 0px 0px var(--border-color);
+    padding: 1.5rem;
+    width: 90%;
+    max-width: 450px;
+    display: flex;
+    flex-direction: column;
+    animation: bounceIn 0.3s forwards;
+    box-sizing: border-box;
+}
+
+.modal-content-area {
+    padding-bottom: 1.5rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 2px solid var(--border-color);
+}
+
+.modal-title {
+    font-size: 1.8rem;
+    color: var(--error-color);
+    margin-bottom: 0.75rem;
+}
+
+.modal-message {
+    font-size: 1.3rem;
+    color: var(--text-color);
+}
+
+.modal-actions-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+}
+
+/* Penyesuaian tombol dalam modal */
+.modal-actions-footer .btn-submit,
+.modal-actions-footer .btn-cancel {
+    margin-right: 0; /* Hapus margin kanan default */
+    font-size: 1.2rem;
+    padding: 0.75rem 1.2rem;
+    box-shadow: 2px 2px 0px 0px var(--border-color);
+    transform: none;
+}
+
+.modal-actions-footer .btn-submit.delete-confirm-btn {
+    /* Merah untuk tombol Hapus Permanen */
+    background-color: var(--error-color);
+    color: white;
+    border-color: #A32A0F;
+}
+
+.modal-actions-footer .btn-submit.delete-confirm-btn:hover {
+    background-color: #A32A0F;
+}
+
+@keyframes bounceIn {
+    0% { transform: scale(0.8); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+
+/* ------------------------------------------- */
+/* RESPONSIVE DESIGN */
+/* ------------------------------------------- */
+@media (max-width: 1024px) {
+    .grid-container {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .content-box {
+        margin: 0.5rem 0.25rem;
+    }
+    
+    .grid-container {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+    }
+
+    .tool-card {
+        min-height: 200px;
+    }
+    
+    .tool-actions {
+        gap: 0.5rem;
+        padding-top: 0.75rem;
+        border-top: 1px solid var(--border-color);
+    }
+    
+    .tool-actions a {
+        font-size: 0.9rem;
+        box-shadow: 1px 1px 0px 0px var(--border-color);
+    }
+    
+    .page-header h1 {
+        font-size: 1.75rem;
+    }
+    
+    .pagination {
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+
+    .pagination a, .pagination .disabled {
+        width: 80%;
+        text-align: center;
+        padding: 0.75rem;
+        font-size: 1rem;
+    }
+
+    .pagination span {
+        font-size: 1.1rem;
+    }
+    
+    .btn-submit, .btn-cancel, .btn-add-new {
+        width: 100%;
+        margin-right: 0;
+        margin-bottom: 0.75rem;
+        box-shadow: 2px 2px 0px 0px var(--border-color);
+        transform: none;
+        font-size: 1.2rem;
+    }
+
+    .modal-actions-footer {
+        flex-direction: column-reverse;
+        gap: 0.75rem;
+    }
+    .modal-actions-footer .btn-submit,
+    .modal-actions-footer .btn-cancel {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .grid-container {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+    }
+}

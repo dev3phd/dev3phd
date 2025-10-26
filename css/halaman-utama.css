@@ -1,0 +1,143 @@
+/* css/halaman-utama.css */
+/* Style untuk halaman-utama.php (Dashboard) */
+/* (VERSI INDEPENDENT - Tidak perlu style.css) */
+
+/* --- TATA LETAK UTAMA DASHBOARD --- */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 1fr; /* 1 kolom di HP */
+    gap: 1.5rem;
+}
+
+/* 2 kolom di layar desktop */
+@media (min-width: 992px) {
+    .dashboard-grid {
+        /* Kolom ringkasan lebih kecil, kolom tools lebih besar */
+        grid-template-columns: 1fr 2fr;
+    }
+}
+
+/* --- PERBAIKAN: RINGKASAN AKUN (Mengganti <ul>) --- */
+.account-summary-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* 2 kolom di semua ukuran */
+    gap: 1.5rem;
+    padding: 1.5rem; /* Tambahkan padding di dalam */
+}
+.summary-item {
+    background: #E6F7FF; /* Latar biru langit (dari style.css) */
+    border: 2px solid #222222; /* Border Hitam */
+    padding: 1rem;
+    box-shadow: 4px 4px 0px 0px #222222; /* Shadow Hitam */
+}
+.summary-item label {
+    display: block;
+    font-size: 1.3rem;
+    color: #854F2B; /* Cokelat (Dirt) */
+    margin-bottom: 0.25rem;
+}
+.summary-item span {
+    display: block;
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #222222; /* Hitam */
+    word-wrap: break-word; /* Agar tidak overflow */
+}
+
+/* --- TOP 4 TOOLS (Menggunakan style dari halaman-tools.css) --- */
+/* Konten di dalam .content-box */
+.dashboard-tools-content {
+    padding: 1.5rem;
+}
+
+.tool-grid {
+    display: grid;
+    /* 2 kolom di tablet, 4 di desktop */
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+}
+
+@media (min-width: 1200px) {
+    .tool-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+.tool-card {
+    border: 2px solid #222222; /* Border Hitam */
+    background: #fff;
+    box-shadow: 4px 4px 0px 0px #222222; /* Shadow Hitam */
+    display: flex;
+    flex-direction: column;
+    transition: all 0.1s ease;
+}
+.tool-card:hover {
+    box-shadow: 6px 6px 0px 0px #222222;
+    transform: translate(-2px, -2px);
+}
+
+.tool-card-content {
+    padding: 1.25rem;
+    flex-grow: 1;
+}
+.tool-card-content h3 {
+    font-size: 1.8rem;
+    color: #222222; /* Hitam */
+    margin-bottom: 0.5rem;
+}
+.tool-card-content p {
+    font-size: 1.1rem;
+    color: #777; /* Abu-abu */
+    margin: 0;
+    line-height: 1.4;
+}
+
+.tool-card-footer {
+    padding: 0 1.25rem 1.25rem;
+}
+
+.btn-launch {
+    display: inline-block;
+    padding: 0.75rem 1.25rem;
+    border: 2px solid #222222; /* Border Hitam */
+    background: #4C7F2F; /* Hijau (Grass) */
+    color: white; /* Teks Putih */
+    font-size: 1.5rem;
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: 4px 4px 0px 0px #222222; /* Shadow Hitam */
+}
+.btn-launch:hover {
+    background-color: #3B6324;
+    box-shadow: 2px 2px 0px 0px #222222;
+    transform: translate(2px, 2px);
+    color: white;
+    text-decoration: none;
+}
+
+/* --- Tombol Statistik --- */
+.stats-button-container {
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 2px solid #F0F0F0;
+    text-align: right;
+}
+.btn-secondary {
+    display: inline-block;
+    padding: 0.75rem 1.25rem;
+    border: 2px solid #222222; /* Border Hitam */
+    background: #854F2B; /* Cokelat (Dirt) */
+    color: white; /* Teks Putih */
+    font-size: 1.5rem;
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: 4px 4px 0px 0px #222222; /* Shadow Hitam */
+}
+.btn-secondary:hover {
+    background-color: #61371F;
+    box-shadow: 2px 2px 0px 0px #222222;
+    transform: translate(2px, 2px);
+    color: white;
+    text-decoration: none;
+}
+

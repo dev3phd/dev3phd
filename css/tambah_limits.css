@@ -1,0 +1,94 @@
+/* css/tambah_limits.css */
+/* Style khusus untuk halaman Tambah Limit */
+
+/* --- Ambil Variabel Warna dari style.css Utama --- */
+/* (Diasumsikan variabel ini sudah dimuat oleh style.css utama) */
+
+.content-box-content {
+    padding: 1.5rem;
+}
+
+/* Form Layout */
+.form-limits {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    max-width: 400px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+    color: var(--accent-brown); /* Warna coklat untuk penekanan */
+}
+
+/* Style Input dan Select (Gaya Pixel) */
+.form-limits input[type="number"], 
+.form-limits select {
+    padding: 0.75rem;
+    border: 2px solid var(--border-color);
+    background-color: var(--content-bg);
+    /* Shadow kecil ke dalam untuk efek kedalaman */
+    box-shadow: inset 2px 2px 0px 0px rgba(0,0,0,0.1); 
+    width: 100%;
+    /* Pastikan font tetap pixel */
+    font-family: 'VT323', monospace;
+    font-size: 1.1rem;
+    appearance: none; /* Hilangkan style default browser */
+}
+.form-limits input[type="number"]:focus, 
+.form-limits select:focus {
+    outline: none;
+    border-color: var(--accent-blue);
+}
+
+/* Tampilan Limit Saat Ini */
+.current-limit-display {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: var(--accent-green);
+    margin: 0.5rem 0 0 0;
+    padding: 0.5rem;
+    border: 2px dashed var(--accent-brown);
+    display: inline-block;
+    background-color: #F0FFF0; /* Sedikit latar belakang hijau muda */
+}
+
+.form-group small {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    margin-top: 0.25rem;
+}
+
+
+/* Message Box (Pesan Sukses/Error - Gaya Pixel) */
+.message-box {
+    padding: 1rem 1.5rem;
+    margin-bottom: 1.5rem;
+    border: 2px solid var(--border-color);
+    font-size: 1.2rem;
+    font-weight: bold;
+    /* Bayangan terpisah untuk indikasi penting */
+    box-shadow: 6px 6px 0px 0px var(--border-color);
+    text-shadow: 1px 1px 0px rgba(255,255,255,0.8);
+}
+
+.message-success {
+    background-color: #E0F5E0; /* Hijau muda */
+    color: var(--accent-green); /* Teks Hijau */
+    border-color: var(--accent-green);
+    box-shadow: 6px 6px 0px 0px var(--accent-green);
+}
+
+.message-error {
+    background-color: #FFECEC; /* Merah muda */
+    color: var(--accent-red); /* Teks Merah */
+    border-color: var(--accent-red);
+    box-shadow: 6px 6px 0px 0px var(--accent-red);
+}

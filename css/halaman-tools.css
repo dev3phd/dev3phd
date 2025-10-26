@@ -1,0 +1,164 @@
+/* css/halaman-tools.css */
+/* Style khusus untuk halaman-tools.php */
+
+/* --- TATA LETAK GRID TOOLS --- */
+.grid-container {
+    display: grid;
+    grid-template-columns: 1fr; /* 1 kolom di HP */
+    gap: 1.5rem;
+}
+
+/* 2 kolom di tablet */
+@media (min-width: 640px) {
+    .grid-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* 4 KOLOM di desktop (Sesuai permintaan 4x4) */
+@media (min-width: 1024px) {
+    .grid-container {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+/* --- STYLE KARTU TOOLS UMUM --- */
+.tool-card {
+    border: 2px solid var(--border-color); /* Border Hitam */
+    background: var(--content-bg); /* Putih */
+    box-shadow: 4px 4px 0px 0px var(--border-color); /* Shadow Hitam */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: all 0.1s ease;
+    padding: 1.25rem;
+    height: 100%; /* Pastikan kartu sama tinggi */
+}
+
+.tool-card:hover {
+    box-shadow: 2px 2px 0px 0px var(--border-color);
+    transform: translate(2px, 2px);
+}
+
+/* Konten di atas tombol */
+.tool-info-top {
+    flex-grow: 1; /* Dorong tombol ke bawah */
+}
+
+.tool-card h3 {
+    font-size: 1.7rem;
+    color: var(--text-color); /* Teks Hitam */
+    margin-top: 0;
+    margin-bottom: 0.5rem;
+}
+
+.tool-card p {
+    font-size: 1.2rem;
+    color: var(--accent-brown); /* Teks Cokelat */
+    margin-bottom: 1rem; /* Kurangi jarak sebelum tombol/cost */
+}
+
+/* Tombol Gunakan (Mengambil style dari style.css universal) */
+.btn-launch {
+    display: block;
+    text-align: center;
+    /* Ambil semua properti lainnya dari style.css utama */
+    margin-top: 1rem;
+}
+
+
+/* --- STYLE KHUSUS: COOMING SOON & ADMIN CARD --- */
+
+/* Kartu "Cooming Soon" */
+.tool-card.coming-soon-card {
+    border-style: dashed;
+    border-color: var(--accent-blue); /* Biru */
+    background: var(--bg-color); /* Biru Langit (Latar) */
+    color: var(--accent-blue);
+    text-align: center;
+    justify-content: center;
+    align-items: center;
+    min-height: 200px;
+    box-shadow: 4px 4px 0px 0px var(--accent-blue);
+    /* Agar kartu ini mengambil lebar penuh di HP dan Desktop */
+    grid-column: 1 / -1; 
+}
+.tool-card.coming-soon-card h3 {
+    color: var(--accent-blue);
+    font-size: 2rem;
+    margin-bottom: 0.75rem;
+}
+.tool-card.coming-soon-card p {
+    color: var(--text-secondary);
+    font-size: 1.3rem;
+    margin-bottom: 0;
+}
+
+
+/* Kartu "Tambah Tool" untuk Admin */
+.tool-card.add-tool-card {
+    border-style: dashed;
+    border-color: var(--text-secondary);
+    background: #FAFAFA;
+    color: var(--text-secondary);
+    text-align: center;
+    justify-content: center;
+    align-items: center;
+    min-height: 150px;
+    box-shadow: none;
+}
+.tool-card.add-tool-card:hover {
+    background: #F0F0F0;
+    border-color: var(--border-color);
+    color: var(--border-color);
+    box-shadow: 2px 2px 0px 0px var(--text-secondary);
+}
+.tool-card.add-tool-card a {
+    text-decoration: none;
+    color: inherit;
+}
+.tool-card.add-tool-card h3 {
+    color: inherit;
+    font-size: 1.5rem;
+}
+
+
+/* --- PAGINASI --- */
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 2.5rem;
+}
+
+.pagination span {
+    font-size: 1.3rem;
+    color: var(--text-color);
+}
+
+.pagination a {
+    padding: 0.6rem 1rem;
+    border: 2px solid var(--border-color);
+    background: var(--accent-blue);
+    color: var(--text-color);
+    font-size: 1.2rem;
+    text-decoration: none;
+    box-shadow: 4px 4px 0px 0px var(--border-color);
+    transition: all 0.1s ease;
+}
+
+.pagination a:hover {
+    background-color: #5BA8D5;
+    box-shadow: 2px 2px 0px 0px var(--border-color);
+    transform: translate(2px, 2px);
+}
+
+.pagination a.disabled {
+    background: #E0E0E0;
+    color: #999;
+    box-shadow: none;
+    transform: none;
+    cursor: not-allowed;
+    opacity: 0.7;
+}

@@ -1,0 +1,114 @@
+/* css/tambah_postingan.css */
+/* Style khusus untuk halaman admin/tambah_postingan.php */
+
+/* --- Variabel Warna (Asumsi dari style.css utama) --- */
+:root {
+    --text-color: #222222; /* Hitam */
+    --border-color: #222222; /* Hitam */
+    --accent-green: #4C7F2F; /* Hijau (Grass) */
+    --accent-green-hover: #3B6324;
+    --accent-brown: #854F2B; /* Cokelat (Dirt) */
+    --shadow-color: #222222; /* Hitam */
+    --text-secondary: #777777; /* Abu-abu */
+}
+
+/* --- TATA LETAK GRID FORM --- */
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr; /* 1 kolom di HP */
+    gap: 1.5rem 2rem; /* Jarak antar baris dan kolom */
+}
+
+/* 2 kolom di layar desktop */
+@media (min-width: 768px) {
+    .form-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+    /* NEW: Elemen full-width menjangkau 2 kolom */
+    .form-grid .form-group.full-width {
+        grid-column: 1 / 3;
+    }
+}
+
+/* --- STYLE FORM GROUP --- */
+.form-group {
+    margin-bottom: 1.25rem; /* Jarak antar form group dalam satu kolom */
+}
+
+.form-group label {
+    display: block; 
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+    font-size: 1.3rem;
+    color: var(--accent-brown); /* Cokelat (Dirt) */
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 0.75rem;
+    border: 2px solid var(--border-color);
+    font-family: 'VT323', monospace;
+    font-size: 1.2rem;
+    background: #fff;
+    color: var(--text-color);
+    box-sizing: border-box; 
+}
+/* Penyesuaian: Input file biasanya perlu padding lebih kecil */
+.form-group input[type="file"] {
+    padding: 0.5rem; 
+}
+
+/* NEW: Style untuk gambar preview */
+.form-group .img-preview {
+    max-width: 250px;
+    height: auto;
+    margin-top: 0.5rem;
+    border: 2px solid var(--border-color); 
+    box-shadow: 4px 4px 0px 0px var(--shadow-color);
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: 2px solid var(--accent-green); 
+    border-color: var(--accent-green); 
+}
+
+/* Text kecil di bawah input */
+small {
+    font-size: 1rem;
+    color: var(--text-secondary);
+    /* PERBAIKAN: Memastikan teks bantuan ditampilkan sebagai blok dan memiliki margin yang rapi */
+    display: block; 
+    margin-top: 0.25rem;
+    line-height: 1.3;
+}
+
+/* --- STYLE TOMBOL SUBMIT (Pixel Press Effect) --- */
+.btn-submit {
+    /* Mengikuti gaya pixel press dari style.css utama */
+    display: block; /* Agar width 100% bekerja */
+    padding: 0.85rem 1.5rem;
+    border: 2px solid var(--border-color); 
+    background: var(--accent-green);
+    color: white;
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: all 0.1s ease;
+    box-shadow: 4px 4px 0px 0px var(--shadow-color);
+    font-family: 'VT323', monospace;
+    box-sizing: border-box;
+    /* Menambahkan margin-top di sini untuk memisahkan dari input di atasnya (Kolom Kanan) */
+    margin-top: 1.5rem;
+}
+
+.btn-submit:hover {
+    background-color: var(--accent-green-hover);
+    box-shadow: 2px 2px 0px 0px var(--shadow-color); 
+    transform: translate(2px, 2px);
+}
+
+.btn-submit:active {
+    box-shadow: 0px 0px 0px 0px var(--shadow-color);
+    transform: translate(4px, 4px);
+}

@@ -1,0 +1,192 @@
+/* * Style spesifik untuk admin/payment-accounts-list.php
+ * Menggunakan variabel dari root/css/style.css
+ */
+
+/* --- TABLE STYLING (Pixelated Look) --- */
+.table-responsive {
+    overflow-x: auto;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+    font-size: 1.2rem; 
+}
+
+/* Bordering the whole table to match the content box style */
+.data-table {
+    border: 2px solid var(--border-color);
+}
+
+.data-table th, .data-table td {
+    border: 1px solid var(--border-color);
+    padding: 0.75rem;
+    text-align: left;
+    box-shadow: none; 
+}
+
+.data-table th {
+    background-color: #F0F0F0; /* Sedikit abu-abu muda */
+    font-weight: bold;
+    color: var(--text-color);
+    border-bottom: 2px solid var(--border-color); 
+}
+
+.data-table tr:nth-child(even) {
+    background-color: #F8F8F8; /* Light alternating row */
+}
+
+.data-table tr:hover {
+    background-color: var(--bg-color); /* Biru Langit (Hover effect) */
+}
+
+.data-table code {
+    background-color: #FFFFE0;
+    border: 1px dashed var(--border-color);
+    padding: 2px 4px;
+}
+
+/* --- BADGE STYLING --- */
+.status-badge, .default-tag {
+    padding: 0.2rem 0.5rem;
+    border-radius: 0; 
+    font-weight: bold;
+    font-size: 1rem;
+    border: 2px solid var(--border-color);
+    box-shadow: 2px 2px 0px 0px var(--border-color);
+    display: inline-block;
+}
+
+.status-badge.active {
+    background-color: var(--accent-green); /* Hijau */
+    color: white;
+}
+.status-badge.inactive {
+    background-color: var(--accent-red); /* Merah */
+    color: white;
+}
+
+.default-tag {
+    background-color: var(--accent-blue); /* Biru */
+    color: white;
+}
+
+
+/* --- TOMBOL AKSI (Edit/Hapus) --- */
+.btn-action {
+    padding: 0.3rem 0.6rem;
+    border-radius: 0;
+    font-size: 1.1rem;
+    cursor: pointer;
+    border: 2px solid var(--border-color);
+    text-decoration: none;
+    transition: all 0.1s ease;
+    box-shadow: 2px 2px 0px 0px var(--border-color); 
+    display: inline-block;
+}
+
+.btn-action:hover {
+    transform: translate(1px, 1px);
+    box-shadow: 1px 1px 0px 0px var(--border-color);
+}
+.btn-action:active {
+    transform: translate(2px, 2px);
+    box-shadow: 0px 0px 0px 0px var(--border-color);
+}
+
+.btn-edit {
+    background-color: var(--accent-blue);
+    color: white;
+    margin-right: 0.5rem;
+}
+.btn-delete {
+    background-color: var(--accent-red);
+    color: white;
+}
+
+/* --- MESSAGE & MODAL STYLING (Untuk menggantikan alert/confirm) --- */
+
+/* Message Box (Pesan Sukses/Gagal dari handler) */
+.form-message {
+    padding: 1rem 1.5rem;
+    border: 2px solid var(--border-color);
+    font-weight: bold;
+    box-shadow: 4px 4px 0px 0px var(--border-color);
+}
+.form-message.success {
+    background-color: var(--accent-green);
+    color: white;
+}
+.form-message.error {
+    background-color: var(--accent-red);
+    color: white;
+}
+
+
+/* Modal Overlays (Untuk Konfirmasi Hapus) */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    visibility: hidden;
+    opacity: 0;
+    transition: visibility 0s, opacity 0.3s;
+}
+.modal-overlay.active {
+    visibility: visible;
+    opacity: 1;
+}
+
+.modal-box {
+    background: var(--content-bg);
+    border: 2px solid var(--border-color);
+    box-shadow: 8px 8px 0px 0px var(--border-color);
+    padding: 2rem;
+    width: 90%;
+    max-width: 450px;
+}
+
+.modal-box h3 {
+    font-size: 2rem;
+    margin-top: 0;
+    border-bottom: 2px solid var(--border-color);
+    padding-bottom: 0.5rem;
+    margin-bottom: 1rem;
+    color: var(--accent-red);
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.btn-cancel {
+    display: inline-block;
+    padding: 0.75rem 1.25rem;
+    border: 2px solid var(--border-color);
+    background: #ccc;
+    color: var(--text-color);
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all 0.1s ease;
+    box-shadow: 4px 4px 0px 0px var(--border-color);
+}
+.btn-cancel:hover {
+    background-color: #bbb;
+    box-shadow: 2px 2px 0px 0px var(--border-color);
+    transform: translate(2px, 2px);
+}
+.btn-cancel:active {
+    box-shadow: 0px 0px 0px 0px var(--border-color);
+    transform: translate(4px, 4px);
+}
